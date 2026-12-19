@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/sel_copy"
+        android:title="Copy"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/sel_move"
+        android:title="Move"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/sel_delete"
+        android:icon="@drawable/ic_trash"
+        android:title="Delete"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/sel_select_all"
+        android:title="Select All"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/sel_rename"
+        android:title="Rename / Batch Rename"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/sel_compress"
+        android:title="Compress to ZIP"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/sel_share"
+        android:title="Share"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/sel_vault"
+        android:title="Move to Encrypted Vault"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/sel_local_share"
+        android:title="Add to Local Wi-Fi Share"
+        app:showAsAction="never" />
+</menu>

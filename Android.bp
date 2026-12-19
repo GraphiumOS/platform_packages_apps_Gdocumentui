@@ -1,0 +1,344 @@
+// GraphiumOS Gdocumentui (com.graphium.documentui), built from source.
+// Multi-module Soong port of AndroidStudioProjects/DocumentUI.
+// Included by vendor/graphium/config/common.mk.
+
+java_import {
+    name: "Gdocumentui-jars",
+    jars: [
+        "libs/commons-compress-1.28.0.jar",
+        "libs/commons-io-2.20.0.jar",
+        "libs/commons-codec-1.19.0.jar",
+        "libs/commons-lang3-3.18.0.jar",
+        "libs/bcprov-jdk15to18-1.72.jar",
+        "libs/bcpkix-jdk15to18-1.72.jar",
+        "libs/bcutil-jdk15to18-1.72.jar",
+    ],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "Gdocumentui-androidsvg",
+    aars: ["libs/androidsvg-aar-1.4.aar"],
+    sdk_version: "current",
+}
+
+android_library_import {
+    name: "Gdocumentui-pdfbox",
+    aars: ["libs/pdfbox-android-2.0.27.0.aar"],
+    sdk_version: "current",
+    static_libs: ["Gdocumentui-jars"],
+}
+
+android_library_import {
+    name: "Gdocumentui-coil-core",
+    aars: ["libs/coil-core-3.2.0.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "androidx.core_core-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "kotlinx-coroutines-android",
+        "okio-lib",
+    ],
+}
+
+android_library_import {
+    name: "Gdocumentui-coil",
+    aars: ["libs/coil-3.2.0.aar"],
+    sdk_version: "current",
+    static_libs: ["Gdocumentui-coil-core"],
+}
+
+android_library_import {
+    name: "Gdocumentui-coil-gif",
+    aars: ["libs/coil-gif-3.2.0.aar"],
+    sdk_version: "current",
+    static_libs: ["Gdocumentui-coil-core"],
+}
+
+android_library_import {
+    name: "Gdocumentui-coil-svg",
+    aars: ["libs/coil-svg-3.2.0.aar"],
+    sdk_version: "current",
+    static_libs: [
+        "Gdocumentui-coil-core",
+        "Gdocumentui-androidsvg",
+    ],
+}
+
+android_library_import {
+    name: "Gdocumentui-coil-video",
+    aars: ["libs/coil-video-3.2.0.aar"],
+    sdk_version: "current",
+    static_libs: ["Gdocumentui-coil-core"],
+}
+
+// ---- Core modules ----
+
+android_library {
+    name: "Gdocumentui-core-model",
+    srcs: ["core/model/src/**/*.kt"],
+    manifest: "core/model/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    static_libs: [
+        "androidx.core_core-ktx",
+    ],
+}
+
+android_library {
+    name: "Gdocumentui-core-designsystem",
+    srcs: [
+        "core/designsystem/src/**/*.kt",
+    ],
+    resource_dirs: ["core/designsystem/res"],
+    manifest: "core/designsystem/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    static_libs: [
+        "Gdocumentui-core-model",
+        "androidx.core_core-ktx",
+        "androidx.appcompat_appcompat",
+        "com.google.android.material_material",
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.recyclerview_recyclerview",
+        "androidx.swiperefreshlayout_swiperefreshlayout",
+        "androidx.viewpager2_viewpager2",
+    ],
+}
+
+android_library {
+    name: "Gdocumentui-core-data",
+    srcs: ["core/data/src/**/*.kt"],
+    manifest: "core/data/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    plugins: [
+        "androidx.room_room-compiler-plugin",
+    ],
+    kotlincflags: [
+        "-Xskip-metadata-version-check",
+    ],
+    static_libs: [
+        "Gdocumentui-core-model",
+        "Gdocumentui-jars",
+        "androidx.core_core-ktx",
+        "kotlinx-coroutines-android",
+        "androidx.room_room-runtime",
+        "androidx.room_room-ktx",
+        "androidx.work_work-runtime-ktx",
+        "androidx.datastore_datastore-core",
+        "androidx.datastore_datastore-preferences",
+        "androidx.documentfile_documentfile",
+    ],
+}
+
+// ---- Feature modules ----
+
+android_library {
+    name: "Gdocumentui-feature-dashboard",
+    srcs: [
+        "feature/dashboard/src/**/*.kt",
+        "feature/dashboard/src_gen/**/*.java",
+    ],
+    resource_dirs: ["feature/dashboard/res"],
+    manifest: "feature/dashboard/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    kotlincflags: ["-Xskip-metadata-version-check"],
+    static_libs: [
+        "Gdocumentui-core-model",
+        "Gdocumentui-core-designsystem",
+        "Gdocumentui-core-data",
+        "Gdocumentui-coil",
+        "Gdocumentui-coil-core",
+        "androidx.fragment_fragment-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+    ],
+}
+
+android_library {
+    name: "Gdocumentui-feature-explorer",
+    srcs: [
+        "feature/explorer/src/**/*.kt",
+        "feature/explorer/src_gen/**/*.java",
+    ],
+    resource_dirs: ["feature/explorer/res"],
+    manifest: "feature/explorer/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    kotlincflags: ["-Xskip-metadata-version-check"],
+    static_libs: [
+        "Gdocumentui-core-model",
+        "Gdocumentui-core-designsystem",
+        "Gdocumentui-core-data",
+        "Gdocumentui-coil",
+        "Gdocumentui-coil-core",
+        "androidx.fragment_fragment-ktx",
+        "androidx.activity_activity-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "androidx.documentfile_documentfile",
+    ],
+}
+
+android_library {
+    name: "Gdocumentui-feature-search",
+    srcs: [
+        "feature/search/src/**/*.kt",
+        "feature/search/src_gen/**/*.java",
+    ],
+    resource_dirs: ["feature/search/res"],
+    manifest: "feature/search/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    kotlincflags: ["-Xskip-metadata-version-check"],
+    static_libs: [
+        "Gdocumentui-core-model",
+        "Gdocumentui-core-designsystem",
+        "Gdocumentui-core-data",
+        "Gdocumentui-coil",
+        "Gdocumentui-coil-core",
+        "androidx.fragment_fragment-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+    ],
+}
+
+android_library {
+    name: "Gdocumentui-feature-tools",
+    srcs: [
+        "feature/tools/src/**/*.kt",
+        "feature/tools/src_gen/**/*.java",
+    ],
+    resource_dirs: ["feature/tools/res"],
+    manifest: "feature/tools/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    kotlincflags: ["-Xskip-metadata-version-check"],
+    static_libs: [
+        "Gdocumentui-core-model",
+        "Gdocumentui-core-designsystem",
+        "Gdocumentui-core-data",
+        "Gdocumentui-coil",
+        "Gdocumentui-coil-core",
+        "androidx.fragment_fragment-ktx",
+        "androidx.activity_activity-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "androidx.biometric_biometric",
+    ],
+}
+
+android_library {
+    name: "Gdocumentui-feature-viewer",
+    srcs: [
+        "feature/viewer/src/**/*.kt",
+        "feature/viewer/src_gen/**/*.java",
+    ],
+    resource_dirs: ["feature/viewer/res"],
+    manifest: "feature/viewer/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "33",
+    kotlincflags: [
+        "-Xskip-metadata-version-check",
+        "-opt-in=androidx.media3.common.util.UnstableApi",
+    ],
+    static_libs: [
+        "Gdocumentui-core-model",
+        "Gdocumentui-core-designsystem",
+        "Gdocumentui-core-data",
+        "Gdocumentui-coil",
+        "Gdocumentui-coil-core",
+        "Gdocumentui-coil-gif",
+        "Gdocumentui-coil-svg",
+        "Gdocumentui-coil-video",
+        "Gdocumentui-pdfbox",
+        "graphium-media3",
+        "androidx.fragment_fragment-ktx",
+        "androidx.activity_activity-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+    ],
+}
+
+// ---- Main App ----
+
+android_app {
+    name: "Gdocumentui",
+    srcs: [
+        "app/src/**/*.kt",
+        "app/src_gen/**/*.java",
+    ],
+    resource_dirs: ["app/res"],
+    manifest: "app/AndroidManifest.xml",
+
+    sdk_version: "current",
+    product_specific: true,
+    min_sdk_version: "33",
+    target_sdk_version: "36",
+
+    kotlincflags: [
+        "-Xskip-metadata-version-check",
+        "-opt-in=androidx.media3.common.util.UnstableApi",
+        "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+        "-opt-in=androidx.compose.material3.ExperimentalMaterial3ExpressiveApi",
+        "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
+        "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
+    ],
+
+    optimize: {
+        enabled: false,
+    },
+
+    static_libs: [
+        "Gdocumentui-core-model",
+        "Gdocumentui-core-designsystem",
+        "Gdocumentui-core-data",
+        "Gdocumentui-feature-dashboard",
+        "Gdocumentui-feature-explorer",
+        "Gdocumentui-feature-search",
+        "Gdocumentui-feature-tools",
+        "Gdocumentui-feature-viewer",
+        "Gdocumentui-coil",
+        "Gdocumentui-coil-core",
+        "Gdocumentui-coil-gif",
+        "Gdocumentui-coil-svg",
+        "Gdocumentui-coil-video",
+        "Gdocumentui-pdfbox",
+        "Gdocumentui-androidsvg",
+        "Gdocumentui-jars",
+        "graphium-media3",
+        "okio-lib",
+        "androidx.core_core-ktx",
+        "androidx.appcompat_appcompat",
+        "com.google.android.material_material",
+        "androidx.activity_activity-ktx",
+        "androidx.activity_activity-compose",
+        "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.graphics_graphics-shapes",
+        "androidx.fragment_fragment-ktx",
+        "androidx-constraintlayout_constraintlayout",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "androidx.lifecycle_lifecycle-viewmodel-compose",
+        "androidx.navigation_navigation-fragment-ktx",
+        "androidx.navigation_navigation-ui-ktx",
+        "androidx.work_work-runtime-ktx",
+        "androidx.documentfile_documentfile",
+        "androidx.biometric_biometric",
+        "androidx.datastore_datastore-core",
+        "androidx.datastore_datastore-preferences",
+        "androidx.room_room-runtime",
+        "androidx.room_room-ktx",
+        "kotlinx-coroutines-android",
+    ],
+}

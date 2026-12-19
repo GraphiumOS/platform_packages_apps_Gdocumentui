@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="graphium_primary">#38BDF8</color>
+    <color name="graphium_on_primary">#06263A</color>
+    <color name="graphium_primary_container">#0C4A6E</color>
+    <color name="graphium_on_primary_container">#E0F2FE</color>
+    <color name="graphium_secondary">#7DD3FC</color>
+    <color name="graphium_secondary_container">#153448</color>
+    <color name="graphium_tertiary">#A7F3D0</color>
+    <color name="graphium_tertiary_container">#14532D</color>
+    <color name="graphium_background">#060B14</color>
+    <color name="graphium_surface">#0B1220</color>
+    <color name="graphium_surface_container">#101B2D</color>
+    <color name="graphium_surface_container_high">#162438</color>
+</resources>

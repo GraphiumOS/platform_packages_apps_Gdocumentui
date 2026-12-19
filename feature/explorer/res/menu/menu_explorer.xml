@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_view_mode"
+        android:icon="@drawable/ic_grid"
+        android:title="Switch Layout"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_sort"
+        android:icon="@drawable/ic_sort"
+        android:title="Sort &amp; Group"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_hidden"
+        android:icon="@drawable/ic_hidden"
+        android:title="Show Hidden"
+        app:showAsAction="never" />
+</menu>
